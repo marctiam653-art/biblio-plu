@@ -1,0 +1,17 @@
+*, *::before, *::after { box-sizing: border-box; }
+body {
+ margin: 0;
+ font-family: var(--font-base);
+ color: var(--color-text);
+ background: var(--color-bg);
+ line-height: 1.5;
+}
+img { max-width: 100%; height: auto; }
+:focus-visible {
+ outline: 3px solid var(--color-primary);
+ outline-offset: 2px;
+}
+.sr-only {
+ position: absolute; width: 1px; height: 1px;
+ overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
