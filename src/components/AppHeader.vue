@@ -1,20 +1,42 @@
 <template>
-    <header class="app-header">
-        <RouterLink to="/" class="app-header__logo">Biblio+</RouterLink>
-        <nav aria-label="Navigation principale">
-            <ul class="app-header__nav">
-                <li><RouterLink to="/">Accueil</RouterLink></li>
-                <li><RouterLink to="/catalogue">Catalogue</RouterLink></li>
-                <li><RouterLink to="/contact">Contact</RouterLink></li>
-            </ul>
-        </nav>
-    </header>
+  <header class="app-header">
+    <div class="app-header__inner">
+      <RouterLink to="/" class="app-header__logo">Biblio+</RouterLink>
+      <nav aria-label="Navigation principale">
+        <ul class="app-header__nav">
+          <li><RouterLink to="/">Accueil</RouterLink></li>
+          <li><RouterLink to="/catalogue">Catalogue</RouterLink></li>
+          <li><RouterLink to="/contact">Contact</RouterLink></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 </template>
+
 <style scoped>
-    .app-header { display: flex; justify-content: space-between;
-    align-items: center; padding: var(--space-4) var(--space-6);
-    background: var(--color-primary); color: var(--color-primary-contrast); }
-    .app-header a { color: inherit; text-decoration: none; }
-    .app-header__nav { display: flex; gap: var(--space-4);
-    list-style: none; margin: 0; padding: 0; }
+.app-header {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--color-primary); color: var(--color-primary-contrast);
+  box-shadow: var(--shadow-sm);
+}
+.app-header__inner {
+  max-width: 72rem; margin-inline: auto;
+  padding: var(--space-3) var(--space-4);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.app-header a { color: inherit; text-decoration: none; }
+.app-header__logo { font-size: var(--fs-300); font-weight: 800; letter-spacing: 0.02em; }
+.app-header__nav {
+  display: flex; gap: var(--space-2);
+  list-style: none; margin: 0; padding: 0;
+}
+.app-header__nav a {
+  display: block; padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-pill); font-weight: 500;
+  transition: background 0.2s;
+}
+.app-header__nav a:hover { background: rgba(255, 255, 255, 0.15); }
+.app-header__nav a.router-link-exact-active {
+  background: rgba(255, 255, 255, 0.25); font-weight: 700;
+}
 </style>

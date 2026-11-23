@@ -16,3 +16,12 @@
     gap: var(--space-4);
     grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
 </style>
+
+<style scoped>
+.book-list {
+  list-style: none; margin: 0; padding: 0; display: grid;
+  gap: var(--space-6);
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+}
+.book-list li { display: flex; }
+</style>

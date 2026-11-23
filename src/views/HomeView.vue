@@ -14,12 +14,51 @@ onMounted(async () => {
 })
 </script>
 <template>
- <section class="hero">
- <h1>Bienvenue à la bibliothèque</h1>
- <SearchBar v-model="query" />
- </section>
- <section aria-labelledby="coeur">
- <h2 id="coeur">Coups de cœur</h2>
- <BookList :books="featured" />
- </section>
+  <section class="hero">
+    <div class="hero__inner">
+      <h1>Bienvenue à la bibliothèque</h1>
+      <SearchBar v-model="query" />
+    </div>
+  </section>
+
+  <section class="container" aria-labelledby="coeur">
+    <h2 id="coeur">Coups de cœur</h2>
+    <BookList :books="featured" />
+  </section>
 </template>
+
+<style scoped>
+.hero {
+  position: relative;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  color: var(--color-primary-contrast);
+}
+
+/* Tracé décoratif entre le header et le bandeau */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-accent),
+    var(--color-accent-light),
+    var(--color-accent),
+    transparent
+  );
+}
+
+.hero__inner {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: var(--space-8) var(--space-4) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.hero h1 { margin-bottom: var(--space-4); }
+</style>
