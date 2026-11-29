@@ -1,58 +1,104 @@
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, watch, onMounted } from 'vue'
+import { useBooks } from '@/composables/useBooks'
 import SearchBar from '@/components/SearchBar.vue'
 import BookList from '@/components/BookList.vue'
+import BaseButton from '@/components/BaseButton.vue'
 
-const books = ref([])
+const { books, loading, error, load } = useBooks()
+onMounted(load)
+
 const query = ref('')
-
-
 const category = ref('')
 const sort = ref('title')
 const page = ref(1)
 const PER_PAGE = 8
 
-/*
-const filtered = computed(() => {
-  const q = query.value.toLowerCase()
-  return books.value.filter(
-    (b) => b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q),
-  )
-})
-*/
+const categories = computed(() => [...new Set(books.value.map((b) => b.category))])
+
 const filtered = computed(() =>
- books.value
- .filter(b => !category.value || b.category === category.value)
- .filter(b => (b.title + ' ' + b.author).toLowerCase()
- .includes(query.value.trim().toLowerCase()))
- .sort((a, b) => a[sort.value] > b[sort.value] ? 1 : -1)
+  books.value
+    .filter((b) => !category.value || b.category === category.value)
+    .filter((b) =>
+      (b.title + ' ' + b.author).toLowerCase().includes(query.value.trim().toLowerCase()),
+    )
+    .sort((a, b) =>
+      sort.value === 'year' ? a.year - b.year : a.title.localeCompare(b.title, 'fr'),
+    ),
 )
+
 const pageCount = computed(() => Math.ceil(filtered.value.length / PER_PAGE))
 const visible = computed(() =>
- filtered.value.slice((page.value - 1) * PER_PAGE, page.value * PER_PAGE)
+  filtered.value.slice((page.value - 1) * PER_PAGE, page.value * PER_PAGE),
 )
 
-
-
-
-onMounted(async () => {
-  const res = await fetch(import.meta.env.BASE_URL + 'data/books.json')
-  books.value = await res.json()
-})
+watch([query, category, sort], () => (page.value = 1)) // retour page 1
 </script>
 
 <template>
-  <section class="page-head">
-    <h1>Catalogue</h1>
-    <p class="page-head__count">{{ filtered.length }} ouvrage(s)</p>
-    <SearchBar v-model="query" />
-  </section>
-  <BookList :books="filtered" />
+  <div class="container">
+    <section class="page-head">
+      <h1>Catalogue</h1>
+      <p v-if="!loading && !error" class="page-head__count">
+        {{ filtered.length }} ouvrage(s)
+      </p>
+      <div class="toolbar">
+        <SearchBar v-model="query" />
+        <select v-model="category" aria-label="Catégorie">
+          <option value="">Toutes les catégories</option>
+          <option v-for="c in categories" :key="c" :value="c">{{ c }}</option>
+        </select>
+        <select v-model="sort" aria-label="Trier par">
+          <option value="title">Titre</option>
+          <option value="year">Année</option>
+        </select>
+      </div>
+    </section>
+
+    <p v-if="loading" role="status" class="state">Chargement…</p>
+    <div v-else-if="error" role="alert" class="state">
+      <p>{{ error }}</p>
+      <BaseButton type="button" @click="load">Réessayer</BaseButton>
+    </div>
+    <p v-else-if="!filtered.length" class="state">Aucun résultat.</p>
+    <template v-else>
+      <BookList :books="visible" />
+      <nav v-if="pageCount > 1" class="pagination" aria-label="Pagination">
+        <BaseButton type="button" variant="ghost" :disabled="page === 1" @click="page--">
+          Précédent
+        </BaseButton>
+        <span>Page {{ page }} / {{ pageCount }}</span>
+        <BaseButton
+          type="button"
+          variant="ghost"
+          :disabled="page === pageCount"
+          @click="page++"
+        >
+          Suivant
+        </BaseButton>
+      </nav>
+    </template>
+  </div>
 </template>
 
 <style scoped>
 .page-head { margin-bottom: var(--space-6); }
 .page-head h1 { margin: 0; }
 .page-head__count { color: var(--color-muted); margin: var(--space-1) 0 var(--space-4); }
-</style>
 
+.toolbar { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.toolbar .search { flex: 1 1 14rem; }
+.toolbar select {
+  font: inherit; padding: 0.8rem 1.2rem; cursor: pointer;
+  border-radius: var(--radius-pill); border: 1px solid var(--color-border);
+  background: var(--color-surface); box-shadow: var(--shadow-sm);
+}
+
+.state { text-align: center; color: var(--color-muted); padding: var(--space-8) 0; }
+
+.pagination {
+  display: flex; justify-content: center; align-items: center;
+  gap: var(--space-4); margin-top: var(--space-8);
+}
+.pagination span { color: var(--color-muted); font-size: var(--fs-200); }
+</style>
