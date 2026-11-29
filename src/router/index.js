@@ -17,6 +17,13 @@ export default createRouter({
       component: () => import('@/views/BookView.vue'),
     },
     {
+      path: '/favoris',
+      name: 'favorites',
+      component: () => import('@/views/FavoritesView.vue'),
+    },
+
+
+    {
       path: '/contact',
       name: 'contact',
       component: () => import('@/views/ContactView.vue'),

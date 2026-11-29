@@ -1,3 +1,9 @@
+<script setup>
+import { useFavoritesStore } from '@/stores/favorites'
+const favorites = useFavoritesStore()
+</script>
+
+
 <template>
   <header class="app-header">
     <div class="app-header__inner">
@@ -7,6 +13,13 @@
           <li><RouterLink to="/">Accueil</RouterLink></li>
           <li><RouterLink to="/catalogue">Catalogue</RouterLink></li>
           <li><RouterLink to="/contact">Contact</RouterLink></li>
+           <li>
+            <RouterLink to="/favoris">
+              Favoris
+              <span class="app-header__badge" aria-hidden="true">{{ favorites.count }}</span>
+              <span class="sr-only">({{ favorites.count }} livre(s) en favori)</span>
+            </RouterLink>
+          </li>
         </ul>
       </nav>
     </div>
@@ -35,6 +48,15 @@
   border-radius: var(--radius-pill); font-weight: 500;
   transition: background 0.2s;
 }
+
+.app-header__badge {
+  display: inline-block; min-width: 1.4rem; margin-left: var(--space-1);
+  padding: 0 0.4rem; border-radius: var(--radius-pill); text-align: center;
+  background: var(--color-accent); color: var(--color-primary);
+  font-size: 0.8rem; font-weight: 700; line-height: 1.4rem;
+}
+.app-header__nav a:hover { background: rgba(255, 255, 255, 0.15); }
+
 .app-header__nav a:hover { background: rgba(255, 255, 255, 0.15); }
 .app-header__nav a.router-link-exact-active {
   background: rgba(255, 255, 255, 0.25); font-weight: 700;

@@ -4,7 +4,11 @@ import SearchBar from '@/components/SearchBar.vue'
 import BookList from '@/components/BookList.vue'
 import { useBooks } from '@/composables/useBooks'
 
+import { useFavoritesStore } from '@/stores/favorites'
+
 const { books, loading, error, load } = useBooks()
+const favorites = useFavoritesStore()
+
 const query = ref('')
 
 const featured = computed(() =>
@@ -25,9 +29,14 @@ onMounted(load)
 
   <section class="container" aria-labelledby="coeur">
     <h2 id="coeur">Coups de cœur</h2>
-        <p v-if="loading" role="status">Chargement…</p>
+    <p v-if="loading" role="status">Chargement…</p>
     <p v-else-if="error" role="alert">{{ error }}</p>
-    <BookList v-else :books="featured" />
+   <BookList
+      v-else
+      :books="featured"
+      :favorites="favorites.ids"
+      @toggle-favorite="favorites.toggle"
+    />
   </section>
 </template>
 

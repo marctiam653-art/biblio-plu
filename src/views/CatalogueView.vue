@@ -5,7 +5,11 @@ import SearchBar from '@/components/SearchBar.vue'
 import BookList from '@/components/BookList.vue'
 import BaseButton from '@/components/BaseButton.vue'
 
+import { useFavoritesStore } from '@/stores/favorites'
+
 const { books, loading, error, load } = useBooks()
+const favorites = useFavoritesStore()
+
 onMounted(load)
 
 const query = ref('')
@@ -62,7 +66,11 @@ watch([query, category, sort], () => (page.value = 1)) // retour page 1
     </div>
     <p v-else-if="!filtered.length" class="state">Aucun résultat.</p>
     <template v-else>
-      <BookList :books="visible" />
+      <BookList
+        :books="visible"
+        :favorites="favorites.ids"
+        @toggle-favorite="favorites.toggle"
+      />
       <nav v-if="pageCount > 1" class="pagination" aria-label="Pagination">
         <BaseButton type="button" variant="ghost" :disabled="page === 1" @click="page--">
           Précédent
