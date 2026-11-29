@@ -1,14 +1,17 @@
 <script setup>
     defineProps({
-    book: { type: Object, required: true },
-    favorite: { type: Boolean, default: false },
-    })
-    const emit = defineEmits(['toggle-favorite'])
+  book: { type: Object, required: true },
+  favorite: { type: Boolean, default: false },
+  eager: { type: Boolean, default: false }, // vrai pour l'image visible en premier
+})
+   //const emit = defineEmits(['toggle-favorite'])
 </script>
 <template>
     <article class="book-card">
         <img class="book-card__cover" :src="book.cover" width="200" height="300"
-        :alt="'Couverture de ' + book.title" loading="lazy" />
+          :alt="'Couverture de ' + book.title"
+          :loading="eager ? 'eager' : 'lazy'"
+          :fetchpriority="eager ? 'high' : undefined" />
         <div class="book-card__body">
           <h3 class="book-card__title">
             <RouterLink :to="{ name: 'book', params: { id: book.id } }">
