@@ -5,6 +5,7 @@ import BookList from '@/components/BookList.vue'
 import { useBooks } from '@/composables/useBooks'
 
 import { useFavoritesStore } from '@/stores/favorites'
+import BookCarousel from '@/components/BookCarousel.vue'
 
 const { books, loading, error, load } = useBooks()
 const favorites = useFavoritesStore()
@@ -31,9 +32,9 @@ onMounted(load)
     <h2 id="coeur">Coups de cœur</h2>
     <p v-if="loading" role="status">Chargement…</p>
     <p v-else-if="error" role="alert">{{ error }}</p>
-   <BookList
+   <BookCarousel
       v-else
-      :books="featured"
+      :items="books.slice(0, 5)"
       :favorites="favorites.ids"
       @toggle-favorite="favorites.toggle"
     />

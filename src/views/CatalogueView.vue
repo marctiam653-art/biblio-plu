@@ -6,13 +6,15 @@ import BookList from '@/components/BookList.vue'
 import BaseButton from '@/components/BaseButton.vue'
 
 import { useFavoritesStore } from '@/stores/favorites'
+import { useDebounce } from '@/composables/useDebounce'
 
 const { books, loading, error, load } = useBooks()
 const favorites = useFavoritesStore()
 
 onMounted(load)
 
-const query = ref('')
+const rawQuery = ref('') // ce que l'utilisateur tape (immédiat)
+const query = useDebounce(rawQuery, 300) // valeur utilisée par le filtre (retardée)
 const category = ref('')
 const sort = ref('title')
 const page = ref(1)
@@ -47,7 +49,7 @@ watch([query, category, sort], () => (page.value = 1)) // retour page 1
         {{ filtered.length }} ouvrage(s)
       </p>
       <div class="toolbar">
-        <SearchBar v-model="query" />
+        <SearchBar v-model="rawQuery" />
         <select v-model="category" aria-label="Catégorie">
           <option value="">Toutes les catégories</option>
           <option v-for="c in categories" :key="c" :value="c">{{ c }}</option>

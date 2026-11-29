@@ -48,3 +48,8 @@ img { max-width: 100%; height: auto; }
 .btn--primary:hover { background: var(--color-primary-dark); border-color: var(--color-primary-dark); }
 .btn--ghost { background: transparent; color: var(--color-primary); }
 .btn--ghost:hover { background: var(--color-success-bg); }
+
+
+/* Transition de fondu partagée (menu déroulant, modale) */
+.fade-enter-active, .fade-leave-active { transition: opacity 0.25s ease; }
+.fade-enter-from, .fade-leave-to { opacity: 0; }

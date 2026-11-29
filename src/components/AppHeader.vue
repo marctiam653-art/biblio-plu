@@ -1,5 +1,7 @@
 <script setup>
 import { useFavoritesStore } from '@/stores/favorites'
+import NavDropdown from '@/components/NavDropdown.vue'
+
 const favorites = useFavoritesStore()
 </script>
 
@@ -12,6 +14,11 @@ const favorites = useFavoritesStore()
         <ul class="app-header__nav">
           <li><RouterLink to="/">Accueil</RouterLink></li>
           <li><RouterLink to="/catalogue">Catalogue</RouterLink></li>
+          <NavDropdown label="Services">
+            <li><RouterLink to="/catalogue">Rechercher un livre</RouterLink></li>
+            <li><RouterLink to="/favoris">Mes favoris</RouterLink></li>
+            <li><RouterLink to="/contact">Nous écrire</RouterLink></li>
+          </NavDropdown>
           <li><RouterLink to="/contact">Contact</RouterLink></li>
            <li>
             <RouterLink to="/favoris">
