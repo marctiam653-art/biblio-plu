@@ -4,7 +4,7 @@
   favorite: { type: Boolean, default: false },
   eager: { type: Boolean, default: false }, // vrai pour l'image visible en premier
 })
-   //const emit = defineEmits(['toggle-favorite'])
+   const emit = defineEmits(['toggle-favorite'])
 </script>
 <template>
     <article class="book-card">
