@@ -82,25 +82,6 @@ function submit() {
 </template>
 
 <style scoped>
-.contact { max-width: 36rem; margin-inline: auto; }
-.contact__intro { color: var(--color-muted); }
-
-.contact__form {
-  display: grid; gap: var(--space-4);
-  background: var(--color-surface); padding: var(--space-6);
-  border-radius: var(--radius); box-shadow: var(--shadow-sm);
-}
-.contact__form button { justify-self: start; }
-
-.field { display: grid; gap: var(--space-1); }
-.field label { font-weight: 600; }
-.field input, .field textarea {
-  font: inherit; padding: 0.65rem 0.8rem;
-  border: 1px solid var(--color-border); border-radius: var(--radius-sm);
-}
-.field input[aria-invalid='true'],
-.field textarea[aria-invalid='true'] { border-color: var(--color-danger); }
-.field__error { margin: 0; font-size: var(--fs-200); color: var(--color-danger); }
 
 .contact__ok {
   background: var(--color-success-bg); color: var(--color-primary);
