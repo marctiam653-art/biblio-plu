@@ -55,7 +55,7 @@ function onFocusOut(e) {
 <style scoped>
 .nav-dropdown { position: relative; }
 .nav-dropdown__toggle {
-  font: inherit; font-weight: 500; cursor: pointer; color: inherit; white-space: nowrap;
+ font: inherit; font-weight: 500; cursor: pointer; color: inherit; white-space: nowrap;
   padding: var(--space-2) var(--space-3); border: 0; background: transparent;
   border-radius: var(--radius-pill); transition: background 0.2s;
 }
