@@ -12,14 +12,20 @@ const favorites = useFavoritesStore()
 
 const query = ref('')
 
-const featured = computed(() =>
-  books.value
-    .filter((b) => b.title.toLowerCase().includes(query.value.toLowerCase()))
-    .slice(0, 8),
-)
+const hasQuery = computed(() => query.value.trim() !== '')
+
+const results = computed(() => {
+  const q = query.value.trim().toLowerCase()
+  return books.value.filter(
+    (b) =>
+      b.title.toLowerCase().includes(q) ||
+      b.author.toLowerCase().includes(q),
+  )
+})
 
 onMounted(load)
 </script>
+
 <template>
   <section class="hero">
     <div class="hero__inner">
@@ -29,10 +35,24 @@ onMounted(load)
   </section>
 
   <section class="container" aria-labelledby="coeur">
-    <h2 id="coeur">Coups de cœur</h2>
+    <h2 id="coeur">{{ hasQuery ? 'Résultats' : 'Coups de cœur' }}</h2>
+
     <p v-if="loading" role="status">Chargement…</p>
     <p v-else-if="error" role="alert">{{ error }}</p>
-   <BookCarousel
+
+    <template v-else-if="hasQuery">
+      <p v-if="results.length === 0" role="status">
+        Aucun livre ne correspond à « {{ query }} ».
+      </p>
+      <BookList
+        v-else
+        :books="results"
+        :favorites="favorites.ids"
+        @toggle-favorite="favorites.toggle"
+      />
+    </template>
+
+    <BookCarousel
       v-else
       :items="books.slice(0, 5)"
       :favorites="favorites.ids"
