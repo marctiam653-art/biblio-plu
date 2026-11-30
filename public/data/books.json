@@ -6,7 +6,7 @@
     "category": "Roman",
     "year": 1943,
     "available": true,
-    "cover": "/covers/petit-prince.jpg",
+    "cover": "/images/petit-prince.jpg",
     "summary": "Un aviateur échoué dans le désert rencontre un petit prince."
   },
   {
@@ -16,7 +16,7 @@
     "category": "Roman",
     "year": 1885,
     "available": false,
-    "cover": "/covers/germinal.jpg",
+    "cover": "/images/germinal.jpg",
     "summary": "La grève des mineurs dans le nord de la France au XIXe siècle."
   },
   {
@@ -26,7 +26,7 @@
     "category": "Roman",
     "year": 1942,
     "available": true,
-    "cover": "/covers/etranger.jpg",
+    "cover": "/images/letranger.jpg",
     "summary": "Meursault, un homme indifférent, est jugé pour meurtre à Alger."
   },
   {
@@ -36,7 +36,7 @@
     "category": "Roman",
     "year": 1862,
     "available": false,
-    "cover": "/covers/miserables.jpg",
+    "cover": "/images/les-miserables.jpg",
     "summary": "Le destin de Jean Valjean, ancien forçat en quête de rédemption."
   },
   {
@@ -46,7 +46,7 @@
     "category": "Roman",
     "year": 1979,
     "available": true,
-    "cover": "/covers/longue-lettre.jpg",
+    "cover": "/images/une-si-longue-lettre.jpg",
     "summary": "Une femme sénégalaise écrit à son amie après la mort de son mari."
   },
   {
@@ -56,7 +56,7 @@
     "category": "Jeunesse",
     "year": 1997,
     "available": true,
-    "cover": "/covers/harry-potter.jpg",
+    "cover": "/images/harry-potter-ecole-des-sorciers.jpg",
     "summary": "Un orphelin découvre qu'il est un sorcier et entre à Poudlard."
   },
   {
@@ -66,7 +66,7 @@
     "category": "Jeunesse",
     "year": 1988,
     "available": false,
-    "cover": "/covers/matilda.jpg",
+    "cover": "/images/matilda.jpg",
     "summary": "Une petite fille surdouée aux pouvoirs surprenants affronte l'injustice."
   },
   {
@@ -76,7 +76,7 @@
     "category": "Jeunesse",
     "year": 1865,
     "available": true,
-    "cover": "/covers/alice.jpg",
+    "cover": "/images/alice-au-pays-des-merveilles.jpg",
     "summary": "Alice suit un lapin blanc et tombe dans un monde absurde."
   },
   {
@@ -86,7 +86,7 @@
     "category": "Jeunesse",
     "year": 1668,
     "available": true,
-    "cover": "/covers/lion-souris.jpg",
+    "cover": "/images/le-lion-et-la-souris.jpg",
     "summary": "Une fable sur l'entraide : on a souvent besoin d'un plus petit que soi."
   },
   {
@@ -96,7 +96,7 @@
     "category": "Documentaire",
     "year": 2011,
     "available": true,
-    "cover": "/covers/sapiens.jpg",
+    "cover": "/images/sapiens.jpg",
     "summary": "L'histoire de l'espèce humaine, de la préhistoire à nos jours."
   },
   {
@@ -106,7 +106,7 @@
     "category": "Documentaire",
     "year": 1988,
     "available": false,
-    "cover": "/covers/histoire-du-temps.jpg",
+    "cover": "/images/breve-histoire-du-temps.jpg",
     "summary": "Une introduction accessible à la cosmologie et aux trous noirs."
   },
   {
@@ -116,7 +116,87 @@
     "category": "Documentaire",
     "year": 2012,
     "available": true,
-    "cover": "/covers/nations-echouent.jpg",
+    "cover": "/images/pourquoi-les-nations-echouent.jpg",
     "summary": "Les institutions expliquent les écarts de prospérité entre les pays."
+  },
+  {
+    "id": 13,
+    "title": "Le Journal d'Anne Frank",
+    "author": "Anne Frank",
+    "category": "Documentaire",
+    "year": 1947,
+    "available": false,
+    "cover": "/images/anne-frank.jpg",
+    "summary": "Le journal d'une adolescente juive cachée à Amsterdam pendant l'occupation nazie."
+  },
+  {
+    "id": 14,
+    "title": "Cosmos",
+    "author": "Carl Sagan",
+    "category": "Documentaire",
+    "year": 1980,
+    "available": true,
+    "cover": "/images/cosmos.jpg",
+    "summary": "Un voyage à travers l'univers, de l'origine des étoiles à la place de l'humanité."
+  },
+  {
+    "id": 15,
+    "title": "L'Enfant noir",
+    "author": "Camara Laye",
+    "category": "Roman",
+    "year": 1953,
+    "available": true,
+    "cover": "/images/enfant-noir.jpg",
+    "summary": "Les souvenirs d'enfance d'un jeune Guinéen, entre traditions et découverte du monde."
+  },
+  {
+    "id": 16,
+    "title": "Le Livre de la jungle",
+    "author": "Rudyard Kipling",
+    "category": "Jeunesse",
+    "year": 1894,
+    "available": true,
+    "cover": "/images/livre-jungle.jpg",
+    "summary": "Mowgli, un enfant élevé par les loups, grandit au cœur de la jungle indienne."
+  },
+  {
+    "id": 17,
+    "title": "Le monde s'effondre",
+    "author": "Chinua Achebe",
+    "category": "Roman",
+    "year": 1958,
+    "available": false,
+    "cover": "/images/monde-seffondre.jpg",
+    "summary": "Okonkwo, chef igbo, voit sa société bouleversée par l'arrivée des colons au Nigeria."
+  },
+  {
+    "id": 18,
+    "title": "Petit Jo, enfant des rues",
+    "author": "Évelyne Mpoudi Ngollé",
+    "category": "Jeunesse",
+    "year": 2009,
+    "available": true,
+    "cover": "/images/petit-jo.jpg",
+    "summary": "Abandonné à la naissance à Douala, Petit Jo affronte la vie des enfants de la rue."
+  },
+  {
+    "id": 19,
+    "title": "Les Tribus de Capitoline",
+    "author": "Pierre-Célestin Ombété Bella",
+    "category": "Roman",
+    "year": 2000,
+    "available": true,
+    "cover": "/images/tribus-capitoline.jpg",
+    "summary": "Un roman camerounais sur l'ambition, l'amour et l'émancipation des femmes."
+  },
+  {
+    "id": 20,
+    "title": "Le Vieux Nègre et la Médaille",
+    "author": "Ferdinand Oyono",
+    "category": "Roman",
+    "year": 1956,
+    "available": false,
+    "cover": "/images/vieux-negre-medaille.jpg",
+    "summary": "Meka, un vieil homme, est décoré par l'administration coloniale et en perçoit l'ironie."
   }
 ]
