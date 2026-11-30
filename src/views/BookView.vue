@@ -189,7 +189,8 @@ onMounted(async () => {
   border-radius: var(--radius); box-shadow: var(--shadow-sm);
 }
 .book-detail__cover {
-  width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover;
+  width: 100%; height: auto; aspect-ratio: 1 / 1;   /* avant : 2 / 3 */
+  object-fit: cover;
   border-radius: var(--radius-sm); box-shadow: var(--shadow-md);
 }
 .book-detail__body h1 { margin-bottom: var(--space-2); }

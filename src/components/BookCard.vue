@@ -47,7 +47,7 @@
 .book-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
 
 .book-card__cover {
-  width: 100%; height: auto; aspect-ratio: 2 / 3;
+  width: 100%; height: auto; aspect-ratio: 1 / 1;   /* avant : 2 / 3 */
   object-fit: cover; display: block; background: var(--color-bg);
 }
 
