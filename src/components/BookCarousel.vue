@@ -52,7 +52,7 @@ const prev = () => (index.value = (index.value - 1 + props.items.length) % props
 .carousel {
   display: flex; align-items: center; justify-content: center; gap: var(--space-4);
 }
-.carousel__stage { width: min(100%, 14rem); }
+.carousel__stage { width: min(100%, 22rem); }
 .carousel__btn {
   flex: none; width: 2.75rem; height: 2.75rem; border-radius: 50%; cursor: pointer;
   font: inherit; font-size: var(--fs-600); line-height: 1;

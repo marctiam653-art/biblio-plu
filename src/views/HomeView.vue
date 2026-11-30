@@ -64,6 +64,8 @@ onMounted(load)
 <style scoped>
 .hero {
   position: relative;
+  margin-top: calc(var(--space-6) * -1);  /* supprime l'espace entre la nav et le bandeau */
+  margin-inline: calc(50% - 50vw);        /* étire le bandeau sur toute la largeur */
   background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
   color: var(--color-primary-contrast);
 }
